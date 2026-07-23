@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Tiny Market{% endblock %}
+{% block content %}
+<h1>Tiny Second-hand Shopping Platform</h1>
+<p>A small, secure place to buy, sell, chat, and transfer funds with other users.</p>
+<p>
+  <a class="btn" href="{{ url_for('auth.login') }}">Login</a>
+  <a class="btn btn-secondary" href="{{ url_for('auth.register') }}">Register</a>
+</p>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Transfer{% endblock %}
+{% block content %}
+<h2>Transfer funds</h2>
+<p>Your balance: <strong>{{ user.balance }} KRW</strong></p>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="receiver_username">Recipient username</label>
+  <input type="text" id="receiver_username" name="receiver_username" maxlength="20" required>
+
+  <label for="amount">Amount (KRW)</label>
+  <input type="number" id="amount" name="amount" min="1" max="1000000000" required>
+
+  <label for="current_password">Confirm your password</label>
+  <input type="password" id="current_password" name="current_password" maxlength="64" required>
+
+  <button type="submit">Send</button>
+</form>
+
+<h3>Recent transfers</h3>
+<table>
+  <tr><th>Date</th><th>From</th><th>To</th><th>Amount</th></tr>
+  {% for t in history %}
+    <tr>
+      <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>{{ users_by_id.get(t.sender_id, '?') }}</td>
+      <td>{{ users_by_id.get(t.receiver_id, '?') }}</td>
+      <td>{{ t.amount }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">No transfers yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

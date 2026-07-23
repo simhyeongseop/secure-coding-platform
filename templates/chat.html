@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if is_global %}Global chat{% else %}Chat with {{ other.username }}{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if is_global %}Global chat{% else %}Chat with {{ other.username }}{% endif %}</h2>
+
+<div id="chat" data-room="{{ room }}">
+  <ul id="messages" class="plain">
+    {% for m in history %}
+      <li class="msg"><span class="who">{{ senders.get(m.sender_id, '?') }}:</span><span class="text">{{ m.content }}</span></li>
+    {% endfor %}
+  </ul>
+  <form id="chat-form">
+    <input id="chat-input" type="text" maxlength="500" placeholder="Type a message..." autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+  <p id="chat-error" class="flash" style="display:none;"></p>
+</div>
+
+<script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

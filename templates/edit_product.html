@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Edit product{% endblock %}
+{% block content %}
+<h2>Edit product</h2>
+<form method="post" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" maxlength="100" value="{{ product.title }}" required>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="4" maxlength="2000" required>{{ product.description }}</textarea>
+
+  <label for="price">Price (KRW)</label>
+  <input type="number" id="price" name="price" min="0" max="1000000000" value="{{ product.price }}" required>
+
+  {% if product.image_path %}
+    <img src="{{ url_for('static', filename='uploads/' + product.image_path) }}" alt="" style="max-width:200px; display:block; margin-bottom:10px;">
+  {% endif %}
+  <label for="image">Replace image (optional)</label>
+  <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/gif, image/webp">
+
+  <button type="submit">Save changes</button>
+</form>
+{% endblock %}

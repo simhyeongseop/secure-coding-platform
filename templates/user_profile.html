@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }}{% endblock %}
+{% block content %}
+<h2>{{ profile_user.username }}</h2>
+<p>{{ profile_user.bio or 'No bio yet.' }}</p>
+<p>
+  <a class="btn" href="{{ url_for('chat.dm_chat', other_user_id=profile_user.id) }}">Message</a>
+  <a class="btn btn-secondary" href="{{ url_for('reports.report', target_type='user', target_id=profile_user.id) }}">Report user</a>
+</p>
+{% endblock %}

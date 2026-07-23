@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tiny Market{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <div>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('products.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('chat.global_chat') }}">Global chat</a>
+        <a href="{{ url_for('search.search') }}">Search</a>
+        <a href="{{ url_for('transfers.transfer') }}">Transfer</a>
+        <a href="{{ url_for('profile.profile') }}">My page</a>
+        {% if session.get('is_admin') %}<a href="{{ url_for('admin.console') }}">Admin</a>{% endif %}
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </div>
+    {% if session.get('username') %}
+      <div>{{ session['username'] }}</div>
+    {% endif %}
+  </nav>
+  <div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="plain">
+          {% for message in messages %}
+            <li class="flash">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

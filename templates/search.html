@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h2>Search products</h2>
+<form method="get">
+  <input type="text" name="q" maxlength="100" value="{{ query }}" placeholder="Search by product name...">
+  <button type="submit">Search</button>
+</form>
+
+{% if query %}
+  <h3>Results for "{{ query }}"</h3>
+  <ul class="plain">
+    {% for product in results %}
+      <li class="row">
+        <a href="{{ url_for('products.view_product', product_id=product.id) }}">{{ product.title }}</a>
+        <span>{{ product.price }} KRW</span>
+      </li>
+    {% else %}
+      <li>No matching products.</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

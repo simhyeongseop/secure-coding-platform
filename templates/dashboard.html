@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Products</h2>
+<p><a class="btn" href="{{ url_for('products.new_product') }}">List a new product</a>
+   <a class="btn btn-secondary" href="{{ url_for('products.my_products') }}">My products</a></p>
+
+{% if products %}
+<div class="grid">
+  {% for product in products %}
+    <div class="card product-card">
+      {% if product.image_path %}
+        <img src="{{ url_for('static', filename='uploads/' + product.image_path) }}" alt="">
+      {% endif %}
+      <h3><a href="{{ url_for('products.view_product', product_id=product.id) }}">{{ product.title }}</a></h3>
+      <p>{{ product.price }} KRW</p>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<p>No products yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<h2>{{ product.title }}</h2>
+{% if product.status != 'active' %}<p class="badge badge-blocked">blocked</p>{% endif %}
+{% if product.image_path %}
+  <img src="{{ url_for('static', filename='uploads/' + product.image_path) }}" alt="" style="max-width:100%; border-radius:6px;">
+{% endif %}
+<p>{{ product.description }}</p>
+<p><strong>{{ product.price }} KRW</strong></p>
+<p>Seller:
+  {% if seller %}
+    <a href="{{ url_for('profile.user_profile', user_id=seller.id) }}">{{ seller.username }}</a>
+    {% if not is_owner %}
+      <a href="{{ url_for('chat.dm_chat', other_user_id=seller.id) }}">Message seller</a>
+    {% endif %}
+  {% else %}unknown{% endif %}
+</p>
+
+{% if is_owner %}
+  <p>
+    <a class="btn btn-secondary" href="{{ url_for('products.edit_product', product_id=product.id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('products.delete_product', product_id=product.id) }}" onsubmit="return confirm('Delete this product?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn-danger" type="submit">Delete</button>
+    </form>
+  </p>
+{% else %}
+  <p><a href="{{ url_for('reports.report', target_type='product', target_id=product.id) }}">Report this product</a></p>
+{% endif %}
+{% endblock %}

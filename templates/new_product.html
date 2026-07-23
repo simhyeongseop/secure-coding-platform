@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}New product{% endblock %}
+{% block content %}
+<h2>List a new product</h2>
+<form method="post" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" maxlength="100" required>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="4" maxlength="2000" required></textarea>
+
+  <label for="price">Price (KRW)</label>
+  <input type="number" id="price" name="price" min="0" max="1000000000" required>
+
+  <label for="image">Image (optional)</label>
+  <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/gif, image/webp">
+
+  <button type="submit">List product</button>
+</form>
+{% endblock %}

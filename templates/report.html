@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<h2>Report a user or product</h2>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="target_type">Target type</label>
+  <select id="target_type" name="target_type" required>
+    <option value="product" {% if target_type == 'product' %}selected{% endif %}>Product</option>
+    <option value="user" {% if target_type == 'user' %}selected{% endif %}>User</option>
+  </select>
+
+  <label for="target_id">Target ID</label>
+  <input type="text" id="target_id" name="target_id" value="{{ target_id }}" required>
+
+  <label for="reason">Reason</label>
+  <textarea id="reason" name="reason" rows="4" maxlength="500" required></textarea>
+
+  <button type="submit">Submit report</button>
+</form>
+{% endblock %}

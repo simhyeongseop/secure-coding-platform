@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Admin console{% endblock %}
+{% block content %}
+<h2>Admin console</h2>
+
+<h3>Users</h3>
+<table>
+  <tr><th>Username</th><th>Status</th><th>Balance</th><th>Admin</th><th>Actions</th></tr>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td><span class="badge badge-{{ u.status }}">{{ u.status }}</span></td>
+      <td>{{ u.balance }}</td>
+      <td>{{ 'yes' if u.is_admin else '' }}</td>
+      <td>
+        {% if u.status == 'active' %}
+          <form class="inline" method="post" action="{{ url_for('admin.suspend_user', user_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn-danger" type="submit">Suspend</button>
+          </form>
+        {% else %}
+          <form class="inline" method="post" action="{{ url_for('admin.reactivate_user', user_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Reactivate</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+
+<h3>Products</h3>
+<table>
+  <tr><th>Title</th><th>Seller</th><th>Status</th><th>Actions</th></tr>
+  {% for p in products %}
+    <tr>
+      <td><a href="{{ url_for('products.view_product', product_id=p.id) }}">{{ p.title }}</a></td>
+      <td>{{ p.seller.username if p.seller else '?' }}</td>
+      <td><span class="badge badge-{{ p.status }}">{{ p.status }}</span></td>
+      <td>
+        {% if p.status == 'blocked' %}
+          <form class="inline" method="post" action="{{ url_for('admin.unblock_product', product_id=p.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Unblock</button>
+          </form>
+        {% endif %}
+        <form class="inline" method="post" action="{{ url_for('admin.delete_product', product_id=p.id) }}" onsubmit="return confirm('Delete this product?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn-danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+
+<h3>Reports</h3>
+<table>
+  <tr><th>Type</th><th>Target</th><th>Reason</th><th>Resolved</th><th>Actions</th></tr>
+  {% for r in reports %}
+    <tr>
+      <td>{{ r.target_type }}</td>
+      <td>{{ r.target_id }}</td>
+      <td>{{ r.reason }}</td>
+      <td>{{ 'yes' if r.resolved else 'no' }}</td>
+      <td>
+        {% if not r.resolved %}
+          <form class="inline" method="post" action="{{ url_for('admin.resolve_report', report_id=r.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Mark resolved</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My page{% endblock %}
+{% block content %}
+<h2>My page</h2>
+<p>Username: {{ user.username }} &middot; Balance: {{ user.balance }} KRW</p>
+
+<h3>Bio</h3>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="update_bio">
+  <textarea name="bio" rows="4" maxlength="500">{{ user.bio or '' }}</textarea>
+  <button type="submit">Update bio</button>
+</form>
+
+<h3>Change password</h3>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="change_password">
+  <label for="current_password">Current password</label>
+  <input type="password" id="current_password" name="current_password" maxlength="64" required>
+  <label for="new_password">New password</label>
+  <input type="password" id="new_password" name="new_password" minlength="8" maxlength="64" required>
+  <label for="confirm_password">Confirm new password</label>
+  <input type="password" id="confirm_password" name="confirm_password" minlength="8" maxlength="64" required>
+  <button type="submit">Change password</button>
+</form>
+{% endblock %}

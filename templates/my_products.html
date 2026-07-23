@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My products{% endblock %}
+{% block content %}
+<h2>My products</h2>
+<p><a class="btn" href="{{ url_for('products.new_product') }}">List a new product</a></p>
+<ul class="plain">
+  {% for product in products %}
+    <li class="row">
+      <span>
+        <a href="{{ url_for('products.view_product', product_id=product.id) }}">{{ product.title }}</a>
+        - {{ product.price }} KRW
+        <span class="badge {{ 'badge-active' if product.status == 'active' else 'badge-blocked' }}">{{ product.status }}</span>
+      </span>
+      <span>
+        <a class="btn btn-secondary" href="{{ url_for('products.edit_product', product_id=product.id) }}">Edit</a>
+        <form class="inline" method="post" action="{{ url_for('products.delete_product', product_id=product.id) }}" onsubmit="return confirm('Delete this product?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn-danger" type="submit">Delete</button>
+        </form>
+      </span>
+    </li>
+  {% else %}
+    <li>You have no products listed.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

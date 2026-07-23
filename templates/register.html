@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h2>Register</h2>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" pattern="[A-Za-z0-9_]{3,20}" maxlength="20" required autofocus>
+  <small class="hint">3-20 characters: letters, numbers, underscore only.</small>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" minlength="8" maxlength="64" required>
+  <small class="hint">8-64 characters, must include letters and numbers.</small>
+
+  <label for="confirm_password">Confirm password</label>
+  <input type="password" id="confirm_password" name="confirm_password" minlength="8" maxlength="64" required>
+
+  <button type="submit">Create account</button>
+</form>
+<p>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}
