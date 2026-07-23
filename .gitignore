@@ -37,3 +37,6 @@ logs/
 *.pptx
 .vscode/
 .idea/
+
+# 제출용 보고서 원본은 공개 GitHub 저장소에는 올리지 않음 (PDF만 LMS로 제출)
+docs/report.md
