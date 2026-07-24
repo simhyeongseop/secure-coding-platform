@@ -22,7 +22,7 @@ WhiteHat School 4기 Secure Coding 과제. Flask + Flask-SocketIO + SQLite(SQLAl
 ### 1) conda 환경 생성
 
 ```bash
-git clone <이 저장소의 URL>
+git clone https://github.com/simhyeongseop/secure-coding-platform.git
 cd secure-coding
 conda env create -f environments.yaml
 conda activate secure_coding
